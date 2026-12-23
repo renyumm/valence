@@ -1,0 +1,16 @@
+{
+  "name": "@valence/workbench-sdk",
+  "version": "1.6.12",
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "Lightweight zero-dependency MCP Apps (SEP-1865) client bridge and Quiet Precision UI Kit for Valence workbench plugins.",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./client": "./src/client.mjs",
+    "./ui-kit": "./src/ui-kit.mjs",
+    "./ui-kit.css": "./src/ui-kit.css"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

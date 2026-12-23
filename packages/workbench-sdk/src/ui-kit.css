@@ -1,0 +1,398 @@
+/* Valence Workbench SDK — Quiet Precision + MCP Apps (SEP-1865) UI Kit v1 */
+:root {
+  --vwb-bg: var(--color-background-primary, #ffffff);
+  --vwb-subtle: var(--color-background-secondary, #f8fafc);
+  --vwb-hover: var(--color-background-tertiary, #f1f5f9);
+  --vwb-ink: var(--color-text-primary, #0f172a);
+  --vwb-ink-2: var(--color-text-secondary, #334155);
+  --vwb-muted: var(--color-text-tertiary, #64748b);
+  --vwb-border: var(--color-border-primary, #e2e8f0);
+  --vwb-border-soft: var(--color-border-secondary, rgba(15, 23, 42, 0.08));
+  --vwb-action: var(--color-background-inverse, #0f172a);
+  --vwb-action-ink: var(--color-text-inverse, #ffffff);
+  --vwb-info-bg: var(--color-background-info, #eff6ff);
+  --vwb-info-ink: var(--color-text-info, #1d4ed8);
+  --vwb-info-border: var(--color-border-info, #bfdbfe);
+  --vwb-success-bg: var(--color-background-success, #ecfdf5);
+  --vwb-success-ink: var(--color-text-success, #047857);
+  --vwb-success-border: var(--color-border-success, #a7f3d0);
+  --vwb-warning-bg: var(--color-background-warning, #fffbeb);
+  --vwb-warning-ink: var(--color-text-warning, #b45309);
+  --vwb-warning-border: var(--color-border-warning, #fde68a);
+  --vwb-danger-bg: var(--color-background-danger, #fef2f2);
+  --vwb-danger-ink: var(--color-text-danger, #b91c1c);
+  --vwb-danger-border: var(--color-border-danger, #fecaca);
+  --vwb-font: var(--font-sans, "Google Sans", "Inter", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei UI", -apple-system, BlinkMacSystemFont, sans-serif);
+  --vwb-font-mono: var(--font-mono, "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body.vwb-widget {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--vwb-bg);
+  color: var(--vwb-ink);
+  font: 400 12.5px/1.55 var(--vwb-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.vwb-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vwb-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.vwb-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+}
+
+.vwb-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--vwb-subtle);
+  border: 1px solid var(--vwb-border-soft);
+}
+
+.vwb-metric__label {
+  font-size: 11.5px;
+  line-height: 16px;
+  color: var(--vwb-muted);
+}
+
+.vwb-metric__value {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--vwb-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.vwb-metric--danger .vwb-metric__value {
+  color: var(--vwb-danger-ink);
+}
+
+.vwb-metric--warning .vwb-metric__value {
+  color: var(--vwb-warning-ink);
+}
+
+.vwb-metric--success .vwb-metric__value {
+  color: var(--vwb-success-ink);
+}
+
+.vwb-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.vwb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 3px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--vwb-border);
+  background: var(--vwb-bg);
+  color: var(--vwb-ink-2);
+  font: 500 12px/18px var(--vwb-font);
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.vwb-pill:hover:not(:disabled) {
+  background: var(--vwb-subtle);
+  color: var(--vwb-ink);
+}
+
+.vwb-pill.is-active {
+  background: var(--vwb-info-bg);
+  border-color: var(--vwb-info-border);
+  color: var(--vwb-info-ink);
+}
+
+.vwb-pill:focus-visible,
+.vwb-btn:focus-visible,
+.vwb-input:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.vwb-pill__count {
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.vwb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 4px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--vwb-border);
+  background: var(--vwb-bg);
+  color: var(--vwb-ink-2);
+  font: 500 12px/18px var(--vwb-font);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.vwb-btn:hover:not(:disabled) {
+  background: var(--vwb-subtle);
+  border-color: #cbd5e1;
+  color: var(--vwb-ink);
+}
+
+.vwb-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.vwb-btn--primary {
+  background: var(--vwb-action);
+  border-color: var(--vwb-action);
+  color: var(--vwb-action-ink);
+}
+
+.vwb-btn--primary:hover:not(:disabled) {
+  background: #1e293b;
+  border-color: #1e293b;
+  color: var(--vwb-action-ink);
+}
+
+.vwb-input {
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--vwb-border);
+  background: var(--vwb-bg);
+  color: var(--vwb-ink);
+  font: 400 12px/18px var(--vwb-font);
+  min-width: 180px;
+}
+
+.vwb-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 6px;
+  font-size: 11px;
+  line-height: 18px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.vwb-badge--neutral {
+  background: var(--vwb-hover);
+  color: var(--vwb-ink-2);
+}
+
+.vwb-badge--info {
+  background: var(--vwb-info-bg);
+  color: var(--vwb-info-ink);
+}
+
+.vwb-badge--success {
+  background: var(--vwb-success-bg);
+  color: var(--vwb-success-ink);
+}
+
+.vwb-badge--warning {
+  background: var(--vwb-warning-bg);
+  color: var(--vwb-warning-ink);
+}
+
+.vwb-badge--danger {
+  background: var(--vwb-danger-bg);
+  color: var(--vwb-danger-ink);
+}
+
+.vwb-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--vwb-border-soft);
+}
+
+.vwb-list-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--vwb-border-soft);
+}
+
+.vwb-list-item__main {
+  min-width: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vwb-list-item__head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.vwb-list-item__title {
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--vwb-ink);
+}
+
+.vwb-list-item__sub {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--vwb-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.vwb-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.vwb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.vwb-table th {
+  text-align: left;
+  padding: 7px 8px;
+  background: var(--vwb-subtle);
+  color: var(--vwb-muted);
+  font-weight: 500;
+  border-bottom: 1px solid var(--vwb-border);
+  white-space: nowrap;
+}
+
+.vwb-table td {
+  padding: 8px;
+  border-bottom: 1px solid var(--vwb-border-soft);
+  color: var(--vwb-ink);
+  vertical-align: top;
+}
+
+.vwb-table .is-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.vwb-empty {
+  padding: 20px 12px;
+  text-align: center;
+  color: var(--vwb-muted);
+}
+
+.vwb-empty__title {
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--vwb-ink-2);
+}
+
+.vwb-empty__detail {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--vwb-muted);
+}
+
+.vwb-alert {
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--vwb-border);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.vwb-alert--info {
+  background: var(--vwb-info-bg);
+  border-color: var(--vwb-info-border);
+  color: var(--vwb-info-ink);
+}
+
+.vwb-alert--warning {
+  background: var(--vwb-warning-bg);
+  border-color: var(--vwb-warning-border);
+  color: var(--vwb-warning-ink);
+}
+
+.vwb-alert--danger {
+  background: var(--vwb-danger-bg);
+  border-color: var(--vwb-danger-border);
+  color: var(--vwb-danger-ink);
+}
+
+.vwb-alert--success {
+  background: var(--vwb-success-bg);
+  border-color: var(--vwb-success-border);
+  color: var(--vwb-success-ink);
+}
+
+.vwb-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: var(--vwb-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 480px) {
+  body.vwb-widget {
+    padding: 12px;
+  }
+
+  .vwb-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vwb-input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .vwb-list-item {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .vwb-btn,
+  .vwb-pill {
+    min-height: 34px;
+  }
+}

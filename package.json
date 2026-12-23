@@ -1,0 +1,20 @@
+{
+  "name": "valence-open-core",
+  "version": "1.6.12",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "Valence Open-Core: zero-dependency MCP Apps (SEP-1865) Workbench SDK, protocol specs, and runnable dual-mode reconciliation starter.",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node examples/reconciliation-starter/server.mjs",
+    "test": "node --test packages/workbench-sdk/test/*.test.mjs examples/reconciliation-starter/test/*.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/renyumm/valence.git"
+  },
+  "homepage": "https://valence.chat"
+}
