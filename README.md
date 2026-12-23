@@ -14,7 +14,7 @@
 <p align="center">
   <img alt="License: Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-0ea5e9.svg" />
   <img alt="Protocol: MCP Apps SEP-1865" src="https://img.shields.io/badge/Protocol-MCP%20Apps%20(SEP--1865)-10b981.svg" />
-  <img alt="Node >= 20" src="https://img.shields.io/badge/Node-%3E%3D20-334155.svg" />
+  <img alt="Node 20+" src="https://img.shields.io/badge/Node-20%2B-334155.svg" />
   <img alt="Zero External Deps" src="https://img.shields.io/badge/SDK-Zero%20Deps-6366f1.svg" />
 </p>
 
